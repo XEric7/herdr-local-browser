@@ -1,14 +1,11 @@
 import { exec, notify, window } from "herdr";
+import { windowsBrowserArgs } from "./windows.js";
 
 /** Returns the local OS opener and its arguments for the given HTTP(S) URL. */
 function browserCommand(platform, url) {
   switch (platform) {
-    case "windows": {
-      // Encode before building the PowerShell command so URL text cannot become syntax.
-      const encoded = encodeURIComponent(url).replace(/'/g, "%27");
-      const command = `Start-Process -FilePath ([Uri]::UnescapeDataString('${encoded}')) -ErrorAction Stop`;
-      return ["powershell.exe", ["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", command]];
-    }
+    case "windows":
+      return ["powershell.exe", windowsBrowserArgs(url)];
     case "macos":
       return ["open", [url]];
     case "linux":

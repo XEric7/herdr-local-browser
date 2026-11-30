@@ -4,6 +4,8 @@
 
 需要支持 `link_handlers` 的 Herdr Desktop（例如 0.1.18）。Windows 使用系统的 HTTP(S) 关联，macOS 使用 `open`，Linux 使用 `xdg-open`。
 
+在 Windows 上，Mod 会恢复可识别的浏览器窗口并尝试激活。如果系统保留当前键盘焦点，浏览器窗口仍可能显示在 Herdr 前面。只有在 Herdr 仍位于前台且目标浏览器窗口可以明确识别时，Mod 才会调整窗口。
+
 ## 安装
 
 1. 将仓库里的 `mods/local-browser` 文件夹复制到 `~/.config/herdr-app/mods/`。如果设置了 `HERDR_APP_HOME`，以该目录为准。
